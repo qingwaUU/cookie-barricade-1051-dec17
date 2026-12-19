@@ -1,55 +1,24 @@
-# Eating It for My Inner Child
-
+# The Smaller Half
 [![make.fun · u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47](https://make.fun/badge/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47.svg)](https://make.fun/bounty/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47)
 [![rank](https://make.fun/badge/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47/qingwaUU/cookie-barricade-1051-dec17/rank.svg)](https://make.fun/bounty/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47)
 [![reward](https://make.fun/badge/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47/qingwaUU/cookie-barricade-1051-dec17/reward.svg)](https://make.fun/bounty/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47)
 
-> My therapist said to listen to my inner child, so I ate the last cookie for her.
+> I broke it in half to share, then ate both so nobody would get the smaller half. Fair is fair.
 
-## Why this excuse works
+## Why it works
 
-Most last-cookie excuses cast the eater as a hero, a culprit, or a
-witness: the cookie was blocking an escape route, the evidence had
-to disappear, Santa needed protecting, somebody had to run quality
-control. This one borrows its authority from somewhere quieter. The
-speaker is not sneaking, rescuing, or denying anything — the speaker
-is following professional advice. A therapist said to listen to the
-inner child, the inner child wanted the last cookie, and so the
-cookie was eaten for her.
+The setup starts out virtuous: faced with the last cookie, the speaker does the decent thing and breaks it in half to share. But a hand-broken cookie never splits evenly, and that smaller half instantly becomes a problem nobody can solve politely. Rather than hand someone the short end, the speaker removes the problem entirely by eating both halves — fairness achieved by making sure everyone else gets exactly the same amount, which is nothing.
 
-The comedy is in the obedience. The setup ("My therapist said to
-listen to my inner child") primes a small, wholesome story about
-healing and being kind to yourself, and then the turn lands in the
-final three words: "for her". Eating a cookie for your inner child
-is eating it for yourself with extra steps, and the deadpan "so"
-presents the whole thing as simple compliance with expert guidance.
-Nothing after the punchline explains it, because the excuse is
-already complete: a professional said so.
-
-It also stays inside the brief with room to spare. The line says
-plainly that the last cookie was eaten, so it works as an excuse
-before it works as a joke. At 80 characters and 17 words it is well
-under the 120-character limit, in plain English any relative at the
-table would get, with no brand names, no links, and no pun doing
-the heavy lifting — the laugh comes from the turn, not from
-wordplay. Therapy language is everyday speech now, and everyone
-recognises using a wholesome principle as cover for a snack, which
-is what makes the excuse land on the first read.
+That is why the last three words land. "Fair is fair" is the language of a referee settling a dispute, spoken here by the one person who benefited, with total confidence that greed rebranded as equality counts as justice. Sibling fairness over the last treat is universal: anyone who has negotiated over one recognises the measuring, the suspicion, and the temptation to end the argument by making the prize disappear.
 
 ## How to run
 
-```bash
+```sh
 python3 main.py
 cat /output/entry.txt
 ```
 
-Running `main.py` validates that the entry is a single line of at
-most 120 characters (this entry uses 80), writes it (with a trailing
-newline) to `entry.txt` inside `MAKEFUN_OUTPUT_DIR` (default
-`/output`, with a local `output/` fallback if that directory is
-unwritable), and prints it to standard output. It uses only the
-Python standard library, so there is nothing to install, and the
-script is deterministic and safe to run repeatedly.
+The program uses only the Python 3 standard library and is fully deterministic: every run writes the same single line. The entry is 94 characters, within the 120-character cap, and is written as UTF-8 followed by a newline. The output directory honours the `MAKEFUN_OUTPUT_DIR` environment variable and defaults to `/output`; if that directory cannot be created or written to, the program falls back to a local `output/` directory.
 
 ## License
 

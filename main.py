@@ -1,102 +1,66 @@
-#!/usr/bin/env python3
-"""Eating It for My Inner Child.
+"""The Smaller Half: a one-line excuse for eating the last cookie.
 
-A one-line excuse for eating the last Christmas cookie.
+The joke begins with an act of generosity that immediately collapses
+under its own logic. The speaker breaks the last cookie in half to
+share it, notices that one half is unavoidably smaller, and decides
+that the only way to stop anyone being short-changed is to eat both
+halves personally. Nobody gets the smaller half because nobody gets
+anything at all, which the speaker presents as perfect fairness
+achieved through universal deprivation. The closing "Fair is fair"
+is the smug punchline: a phrase normally used to settle a dispute is
+deployed here to bless the speaker's own greed as if it were justice.
 
-Most last-cookie excuses cast the eater as a hero, a culprit, or a
-witness. The cookie was blocking an escape route, the evidence had
-to disappear, Santa needed protecting, somebody had to run quality
-control. Those shapes are funny once and familiar by the hundredth
-reading, because the judge has already seen the rescue, the
-cover-up, and the taste test wearing a dozen different costumes.
+The angle is deliberately plain and domestic. It avoids blaming
+Santa, hiding witnesses or evidence, staging a rescue, performing
+quality control, or framing the cookie as therapy, and it contains
+no pun. The humour comes from the escalation itself: a fair impulse
+followed one step too far, until the act of sharing quietly becomes
+an excuse for eating everything while sounding principled about it.
 
-This excuse borrows its authority from somewhere quieter: therapy.
-The speaker is not sneaking, rescuing, or denying anything. The
-speaker is following professional advice. A therapist said to listen
-to the inner child, the inner child wanted the last cookie, and so
-the cookie was eaten for her. The comedy is in the obedience. A
-wholesome principle about healing and self-knowledge is carried out
-with complete sincerity, and it happens to end with an empty plate.
-
-The line is built in two beats. First, the sincere setup: "My
-therapist said to listen to my inner child" primes the reader for a
-small story about doing the work and being kind to yourself. Then
-the turn arrives in the final three words, "for her", which quietly
-reveal that eating a cookie for your inner child is eating it for
-yourself with extra steps. Nothing after the punchline explains it,
-because the excuse is already complete: a professional said so.
-
-That structure is deliberate. The entry says plainly that the last
-cookie was eaten, so it works as an excuse before it works as a
-joke. It is short, well under the one-hundred-and-twenty-character
-limit, in plain English any relative at the table would understand,
-with no brand names, no links, and no pun doing the heavy lifting.
-The laugh comes from a turn, not from wordplay.
-
-Formally, the entry obeys the brief: a single line of at most one
-hundred and twenty characters. The validation below enforces that
-limit so the text cannot drift out of spec, and the entry is stored
-exactly as it will be judged.
-
-Running this module writes the entry, followed by a newline, to
-entry.txt inside MAKEFUN_OUTPUT_DIR (default /output, with a local
-output/ fallback if that directory is unwritable), and prints the
-entry. It uses only the Python standard library, is deterministic,
-and is safe to run repeatedly: each run rewrites the same one line,
-which is all an inner child ever asks for.
+Running this module writes the single entry line to entry.txt in the
+configured output directory and prints it to standard output.
 """
 
 import os
 
-# The entry itself: eighty characters, seventeen words, one
-# line. Sincere setup first, punchline in the final three words,
-# and nothing after it to explain the joke away.
-ENTRY = (
-    "My therapist said to listen to my inner child, so I ate the "
-    "last cookie for her."
-)
 
-MAX_CHARS = 120
+ENTRY = (
+    "I broke it in half to share, then ate both so nobody "
+    "would get the smaller half. Fair is fair."
+)
 
 
 def validate(entry):
-    """Check that the entry satisfies the one-line brief.
+    """Check that *entry* satisfies the one-line entry gate.
 
-    The entry must be non-empty, at most one hundred and twenty
-    characters, contained on a single line, and free of surrounding
-    whitespace. Returns the entry unchanged when every check passes;
-    raises AssertionError with a clear message when any check fails.
+    The gate requires UTF-8 text of between 1 and 120 characters on a
+    single line, with no surrounding whitespace. Returns the entry
+    unchanged so callers can use the validated value directly.
     """
     assert isinstance(entry, str), "entry must be a string"
-    assert 1 <= len(entry) <= MAX_CHARS, (
-        f"entry must be between 1 and {MAX_CHARS} characters, "
-        f"got {len(entry)}"
-    )
-    assert "\n" not in entry and "\r" not in entry, (
-        "entry must be a single line"
-    )
-    assert entry.strip(), "entry must not be blank"
-    assert entry == entry.strip(), (
-        "entry must not have surrounding whitespace"
-    )
+    assert 1 <= len(entry) <= 120, "entry must be 1-120 characters"
+    assert "\n" not in entry, "entry must be a single line"
+    assert "\r" not in entry, "entry must be a single line"
+    assert entry == entry.strip(), "entry must not have surrounding whitespace"
     return entry
 
 
 def output_dir():
-    """Return the directory entry.txt should be written to.
+    """Return a writable directory for entry.txt, creating it if needed.
 
-    Honours MAKEFUN_OUTPUT_DIR, defaulting to /output. If that
-    directory cannot be created or written, falls back to a local
-    output/ directory under the current working directory.
+    Honours the MAKEFUN_OUTPUT_DIR environment variable and defaults to
+    /output. Writability is probed with a temporary probe file; if the
+    preferred directory cannot be created or written to, a local
+    output/ directory is used instead.
     """
-    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    preferred = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        os.makedirs(chosen, exist_ok=True)
-        probe = os.path.join(chosen, ".write-probe")
+        os.makedirs(preferred, exist_ok=True)
+        probe = os.path.join(preferred, ".write-probe")
         with open(probe, "w", encoding="utf-8") as handle:
-            handle.write("")
+            handle.write("ok\n")
         os.remove(probe)
-        return chosen
+        return preferred
     except OSError:
         fallback = os.path.join(os.getcwd(), "output")
         os.makedirs(fallback, exist_ok=True)
@@ -104,11 +68,7 @@ def output_dir():
 
 
 def main():
-    """Validate the entry, write it to entry.txt, and print it.
-
-    Validation runs before any file is touched, so a bad entry can
-    never leave a stale or partial output file behind.
-    """
+    """Validate the entry, write it to entry.txt, and print it."""
     entry = validate(ENTRY)
     path = os.path.join(output_dir(), "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
